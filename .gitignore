@@ -9,3 +9,5 @@ wheels/
 # Virtual environments
 .venv
 .env
+# Data files (ไม่ต้อง track เพราะใหญ่ + สร้างใหม่ได้จากโค้ด)
+data/

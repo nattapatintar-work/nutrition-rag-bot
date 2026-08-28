@@ -2,7 +2,7 @@ PRICE_PER_MILLION_INPUT = 1.00   # USD
 PRICE_PER_MILLION_OUTPUT = 5.00  # USD
 USD_TO_THB = 36  # ปรับตามอัตราแลกเปลี่ยนปัจจุบัน
 
-def calcualte_cost(usage):
+def calculate_cost(usage):
     input_cost = (usage["input_tokens"] / 1_000_000) * PRICE_PER_MILLION_INPUT
     output_cost = (usage["output_tokens"] / 1_000_000) * PRICE_PER_MILLION_OUTPUT
     total_usd = input_cost + output_cost
