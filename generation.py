@@ -41,5 +41,9 @@ def generate_answer(question, retrieved_results):
             {"role": "user", "content": prompt}
         ]
     )
-
-    return response.content[0].text
+    answer = response.content[0].text
+    usage = {
+        'input_tokens' : response.usage.input_tokens,
+        'output_tokens' : response.usage.output_tokens  
+    }
+    return answer , usage
