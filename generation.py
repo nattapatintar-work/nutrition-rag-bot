@@ -7,11 +7,14 @@ client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 
 def build_prompt(question, retrieved_results):
-    """ประกอบ context ที่ retrieve มา + คำถาม ให้เป็น prompt เดียว"""
     context = "\n".join(r["text"] for r in retrieved_results)
 
-    prompt = f"""You are a nutrition assistant. Answer only using the data provided below.
-If the requested information is not in the data, respond with "Sorry, this information is not in the database." Do not guess or use outside knowledge.
+    prompt = f"""You are a nutrition assistant. Follow these rules strictly:
+
+1. Only answer using the data provided below.
+2. If the question asks about a specific food that is not in the data, respond with "Sorry, this information is not in the database."
+3. If the question is a greeting, small talk, or not a specific nutrition question (e.g. "hello", "what can you help with"), respond with a short friendly message explaining you can answer nutrition questions about foods in the database. Do NOT list or suggest specific foods from the data below in this case, since they were only retrieved by coincidence and may not be relevant.
+4. Never guess or use outside knowledge beyond the data provided.
 
 Data:
 {context}
